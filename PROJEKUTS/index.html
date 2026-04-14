@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>NontonAnime - Streaming Anime Langganan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+  * {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #eef2ff, #fdfbfb);
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #1e1f2c, #2b2d42);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #ff9a5e !important;
+}
+
+.hero {
+  background: 
+    linear-gradient(rgba(10,10,20,0.8), rgba(30,30,60,0.6)),
+    url("images/WhatsApp\ Image\ 2026-04-14\ at\ 23.40.51.jpeg"); 
+    
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: white;
+  padding: 110px 0 90px;
+  margin-top: 56px;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  top: -80px;
+  right: -80px;
+}
+
+.hero .btn-cta {
+  background: linear-gradient(120deg, #ff6b6b, #ff9a5e);
+  border: none;
+  padding: 12px 32px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  transition: 0.3s;
+  box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+}
+
+.hero .btn-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(255,107,107,0.6);
+}
+
+.feature-card {
+  border: none;
+  border-radius: 20px;
+  transition: 0.3s;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  background: linear-gradient(120deg, #ff6b6b, #ff9a5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pricing-card {
+  border-radius: 25px;
+  transition: 0.3s;
+  background: linear-gradient(145deg, #ffffff, #f3f4ff);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 5px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #ff6b6b, #ff9a5e);
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+}
+
+.best-badge {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: linear-gradient(120deg, #ff6b6b, #ff9a5e);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.price-amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, #ff6b6b, #ff9a5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.price-period {
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+.btn-price {
+  background: #e9ecff;
+  border: none;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: 0.3s;
+}
+
+.btn-price.active-toggle {
+  background: linear-gradient(120deg, #ff6b6b, #ff9a5e);
+  color: white;
+}
+
+.btn-price:hover:not(.active-toggle) {
+  background: #dfe3ff;
+}
+
+.highlight-card {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(120deg, #ff6b6b, #ff9a5e) border-box;
+  box-shadow: 0 15px 35px rgba(255,107,107,0.2);
+}
+
+.contact-form {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.form-control {
+  border-radius: 12px;
+}
+
+.form-control:focus {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 0.2rem rgba(255,107,107,0.2);
+}
+
+.error-msg {
+  font-size: 0.8rem;
+  color: #dc3545;
+  margin-top: 5px;
+  display: none;
+}
+
+footer {
+  background: linear-gradient(90deg, #1e1f2c, #2b2d42);
+  color: #adb5bd;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 0 60px;
+  }
+
+  .price-amount {
+    font-size: 2.2rem;
+  }
+}
+</style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-tv me-2"></i>NontonAnime
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Harga</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold mb-3">NontonAnime</h1>
+      <p class="lead mb-4" id="heroDesc">
+        Tempat Streaming Anime Terbaik dengan Kualitas HD dan Ribuan Judul Menarik. Nikmati Anime Favoritmu Tanpa Batas, Kapan Saja, Di Mana Saja!
+      </p>
+      <a href="#pricing" class="btn btn-cta btn-lg"><i class="fas fa-play-circle me-2"></i>Mulai Streaming</a>
+    </div>
+  </section>
+
+  <section id="features" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Fitur Unggulan</h2>
+        <p class="text-muted">Nikmati pengalaman nonton anime terbaik</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4 text-center">
+            <div class="feature-icon"><i class="fas fa-play-circle"></i></div>
+            <h4>Streaming Anime</h4>
+            <p class="text-muted">Putar anime favoritmu secara lancar, resolusi hingga 1080p dengan buffering minim.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4 text-center">
+            <div class="feature-icon"><i class="fas fa-download"></i></div>
+            <h4>Download Anime</h4>
+            <p class="text-muted">Simpan episode favorit untuk ditonton secara offline kapan saja.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card feature-card h-100 p-4 text-center">
+            <div class="feature-icon"><i class="fas fa-search"></i></div>
+            <h4>Cari Berdasarkan Judul</h4>
+            <p class="text-muted">Temukan anime dengan cepat lewat fitur pencarian pintar berdasarkan judul.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="popular-anime" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold"> Anime Paling Top Saat Ini</h2>
+      <p class="text-muted">Rekomendasi anime dengan rating tertinggi dan paling banyak ditonton</p>
+    </div>
+    <div class="row g-4">
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+          <img src="images\WhatsApp Image 2026-04-14 at 22.48.25.jpeg" class="card-img-top" alt="Jujutsu Kaisen" style="object-fit: cover; height: 220px;">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title fw-bold mb-0">Jujutsu Kaisen</h5>
+              <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i> 9.2</span>
+            </div>
+            <p class="card-text text-muted small mt-2">Aksi supernatural, pertarungan epik melawan kutukan.</p>
+          </div>
+        </div>
+      </div>
+     
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+          <img src="images\WhatsApp Image 2026-04-14 at 23.01.08.jpeg" class="card-img-top" alt="One Piece" style="object-fit: cover; height: 220px;">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title fw-bold mb-0">One Piece</h5>
+              <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i> 9.5</span>
+            </div>
+            <p class="card-text text-muted small mt-2">Petualangan bajak laut topi jerami mencari harta karun.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+          <img src="images\WhatsApp Image 2026-04-14 at 22.48.24.jpeg" class="card-img-top" alt="Attack on Titan" style="object-fit: cover; height: 220px;">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title fw-bold mb-0">Attack on Titan</h5>
+              <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i> 9.4</span>
+            </div>
+            <p class="card-text text-muted small mt-2">Drama gelap, pertempuran manusia vs raksasa pemakan manusia.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+          <img src="images\WhatsApp Image 2026-04-14 at 22.48.25 (1).jpeg" class="card-img-top" alt="Demon Slayer" style="object-fit: cover; height: 220px;">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title fw-bold mb-0">Frieren: Beyond Journey's End</h5>
+              <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i> 9.1</span>
+            </div>
+            <p class="card-text text-muted small mt-2">Perjalanan santai Frieren dengan party-nya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <section id="pricing" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Paket Langganan</h2>
+        <p class="text-muted">Pilih paket yang sesuai dengan kebutuhan streamingmu</p>
+      </div>
+     
+      <div class="d-flex justify-content-center gap-3 mb-5">
+        <button id="monthlyBtn" class="btn btn-price active-toggle px-4 py-2">Bulanan</button>
+        <button id="yearlyBtn" class="btn btn-price px-4 py-2">Tahunan (Hemat 15%)</button>
+      </div>
+      <div class="row justify-content-center g-4">
+       
+        <div class="col-md-5 col-lg-5">
+          <div class="card pricing-card h-100 p-4 text-center">
+            <div class="card-body">
+              <h3 class="fw-bold">Basic</h3>
+              <p class="text-muted">Akses streaming standar</p>
+              <div class="my-4">
+                <span class="price-amount" id="basicPrice">Rp49.999</span>
+                <span class="price-period" id="basicPeriod">/bulan</span>
+              </div>
+              <ul class="list-unstyled text-start mt-4">
+                <li><i class="fas fa-check-circle text-success me-2"></i> Katalog terbatas (500+ judul)</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Streaming 720p</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Download 5 episode/minggu</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Dukungan komunitas</li>
+              </ul>
+              <button class="btn btn-outline-danger rounded-pill w-100 mt-3" onclick="alert('Pilih paket Basic, silakan lanjut ke form kontak untuk pendaftaran.')">Pilih Paket</button>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-md-5 col-lg-5">
+          <div class="card pricing-card highlight-card h-100 p-4 text-center position-relative">
+            <div class="best-badge"><i class="fas fa-crown me-1"></i> Paket Terbaik</div>
+            <div class="card-body">
+              <h3 class="fw-bold">Premium</h3>
+              <p class="text-muted">Pengalaman nonton maksimal</p>
+              <div class="my-4">
+                <span class="price-amount" id="premiumPrice">Rp99.999</span>
+                <span class="price-period" id="premiumPeriod">/bulan</span>
+              </div>
+              <ul class="list-unstyled text-start mt-4">
+                <li><i class="fas fa-check-circle text-success me-2"></i> Akses penuh (1000+ judul)</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Streaming 1080p & 4K (jika tersedia)</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Download tanpa batas</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Nonton tanpa iklan</li>
+                <li><i class="fas fa-check-circle text-success me-2"></i> Dukungan prioritas 24/7</li>
+              </ul>
+              <button class="btn btn-danger rounded-pill w-100 mt-3" onclick="alert('Paket Premium terbaik! Silakan isi form kontak untuk registrasi.')">Pilih Premium</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="contact-form">
+            <h3 class="fw-bold mb-4 text-center">Hubungi Kami</h3>
+            <p class="text-center text-muted">Isi formulir untuk informasi langganan atau pertanyaan seputar NontonAnime</p>
+            <form id="contactForm" action="#" method="post">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-control" id="name" placeholder="Masukkan nama Anda">
+                <div class="error-msg" id="nameError">Nama harus diisi.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Alamat Email</label>
+                <input type="email" class="form-control" id="email" placeholder="contoh@email.com">
+                <div class="error-msg" id="emailError">Email wajib diisi dan harus mengandung '@'</div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Pesan / Keperluan</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Tulis pesan Anda di sini..."></textarea>
+                <div class="error-msg" id="messageError">Pesan tidak boleh kosong.</div>
+              </div>
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-danger btn-lg rounded-pill"><i class="fas fa-paper-plane me-2"></i>Kirim Pesan</button>
+              </div>
+              <div id="formSuccessMsg" class="alert alert-success mt-3 d-none" role="alert">
+                Terima kasih! Pesan Anda berhasil dikirim.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-4">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 NontonAnime - Platform Streaming Anime Berlangganan. All rights reserved.</p>
+      <small class="text-muted">Nikmati anime terbaik kapan saja, di mana saja.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    
+    const prices = {
+      basic: { monthly: 49999, yearly: 509990 },
+      premium: { monthly: 99999, yearly: 1019990 }
+    };
+
+    function updatePrices(period) {
+      const basicPriceElem = document.getElementById('basicPrice');
+      const premiumPriceElem = document.getElementById('premiumPrice');
+      const basicPeriodSpan = document.getElementById('basicPeriod');
+      const premiumPeriodSpan = document.getElementById('premiumPeriod');
+      
+      if (period === 'monthly') {
+        basicPriceElem.innerText = `Rp${prices.basic.monthly.toLocaleString('id-ID')}`;
+        premiumPriceElem.innerText = `Rp${prices.premium.monthly.toLocaleString('id-ID')}`;
+        basicPeriodSpan.innerText = '/bulan';
+        premiumPeriodSpan.innerText = '/bulan';
+      } else {
+        basicPriceElem.innerText = `Rp${prices.basic.yearly.toLocaleString('id-ID')}`;
+        premiumPriceElem.innerText = `Rp${prices.premium.yearly.toLocaleString('id-ID')}`;
+        basicPeriodSpan.innerText = '/tahun';
+        premiumPeriodSpan.innerText = '/tahun';
+      }
+    }
+
+    const monthlyBtn = document.getElementById('monthlyBtn');
+    const yearlyBtn = document.getElementById('yearlyBtn');
+    
+    monthlyBtn.classList.add('active-toggle');
+    yearlyBtn.classList.remove('active-toggle');
+    updatePrices('monthly');
+    
+    monthlyBtn.addEventListener('click', () => {
+      if (!monthlyBtn.classList.contains('active-toggle')) {
+        monthlyBtn.classList.add('active-toggle');
+        yearlyBtn.classList.remove('active-toggle');
+        updatePrices('monthly');
+      }
+    });
+    
+    yearlyBtn.addEventListener('click', () => {
+      if (!yearlyBtn.classList.contains('active-toggle')) {
+        yearlyBtn.classList.add('active-toggle');
+        monthlyBtn.classList.remove('active-toggle');
+        updatePrices('yearly');
+      }
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const successMsgDiv = document.getElementById('formSuccessMsg');
+    
+    function isValidEmail(email) {
+      return email.includes('@') && email.trim() !== '';
+    }
+    
+    function resetErrors() {
+      nameError.style.display = 'none';
+      emailError.style.display = 'none';
+      messageError.style.display = 'none';
+      successMsgDiv.classList.add('d-none');
+      nameInput.classList.remove('is-invalid');
+      emailInput.classList.remove('is-invalid');
+      messageInput.classList.remove('is-invalid');
+    }
+    
+    function showError(elementError) {
+      elementError.style.display = 'block';
+    }
+    
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      resetErrors();
+      let isValid = true;
+      
+      const nameVal = nameInput.value.trim();
+      if (nameVal === '') {
+        showError(nameError);
+        nameInput.classList.add('is-invalid');
+        isValid = false;
+      }
+      
+      const emailVal = emailInput.value.trim();
+      if (emailVal === '' || !isValidEmail(emailVal)) {
+        showError(emailError);
+        emailInput.classList.add('is-invalid');
+        isValid = false;
+      }
+      
+      const messageVal = messageInput.value.trim();
+      if (messageVal === '') {
+        showError(messageError);
+        messageInput.classList.add('is-invalid');
+        isValid = false;
+      }
+      
+      if (isValid) {
+        successMsgDiv.classList.remove('d-none');
+        contactForm.reset();
+        nameInput.classList.remove('is-invalid');
+        emailInput.classList.remove('is-invalid');
+        messageInput.classList.remove('is-invalid');
+        setTimeout(() => {
+          successMsgDiv.classList.add('d-none');
+        }, 4000);
+      }
+    });
+    
+    nameInput.addEventListener('input', function() {
+      if (nameInput.value.trim() !== '') {
+        nameError.style.display = 'none';
+        nameInput.classList.remove('is-invalid');
+      }
+    });
+    emailInput.addEventListener('input', function() {
+      if (emailInput.value.trim() !== '' && emailInput.value.includes('@')) {
+        emailError.style.display = 'none';
+        emailInput.classList.remove('is-invalid');
+      }
+    });
+    messageInput.addEventListener('input', function() {
+      if (messageInput.value.trim() !== '') {
+        messageError.style.display = 'none';
+        messageInput.classList.remove('is-invalid');
+      }
+    });
+    
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse.classList.contains('show')) {
+              new bootstrap.Collapse(navbarCollapse).toggle();
+            }
+          }
+        }
+      });
+    });
+    
+    const ctaBtn = document.querySelector('.btn-cta');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const pricingSection = document.getElementById('pricing');
+        if (pricingSection) {
+          pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
